@@ -9,3 +9,54 @@
 #match-calendar{scroll-margin-top:24px}
 @media(max-width:600px){.home-booking h1{font-size:36px}.home-booking .card{padding:18px}.home-booking{margin-bottom:36px}}
 .booking{flex-direction:column}.booking-actions{width:100%}.action-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}.action-buttons a{color:#426a27;font-weight:600}.message-box,.reject-form{padding:18px;background:#f4f7ef;border-radius:10px;margin-top:16px}textarea{font:inherit;width:100%;padding:12px;border:1px solid #cdd8c8;border-radius:8px;resize:vertical;line-height:1.6;color:var(--ink);background:white}.message-box small{color:var(--muted)}.calendar-section{margin-bottom:32px}
+
+/* Management shows details only for the selected date, below its calendar. */
+.management-calendar{grid-template-columns:minmax(0,1fr)}
+.calendar-layout>* , .fields>* , .stats>*{min-width:0}
+.booking,.match,.notice,.message-box{overflow-wrap:anywhere}
+.consent input{flex-shrink:0}
+button,input,select,textarea{touch-action:manipulation}
+@media(max-width:600px){
+  header{height:auto;min-height:100px;padding:16px;flex-direction:column;align-items:stretch;gap:14px}
+  header .brand{align-self:center;font-size:23px}
+  nav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:6px;width:100%}
+  nav button{min-height:44px;padding:9px 6px;font-size:12px;line-height:1.35}
+  main{padding:24px 14px}
+  h1,.form-wrap h1{font-size:38px;overflow-wrap:anywhere}
+  .home-booking h1{font-size:36px}
+  h2,.section-head h2{font-size:30px}
+  .section-head{flex-wrap:wrap;gap:12px}
+  .section-head>div{min-width:0;flex:1 1 220px}
+  .section-head h1{margin-top:12px;margin-bottom:14px}
+  .calendar,aside,.card{padding:16px}
+  .calendar{padding:14px 8px}
+  .month{gap:8px;margin-bottom:16px}
+  .month h3{font-size:18px;text-align:center}
+  .month button{min-width:44px;min-height:44px}
+  .week{font-size:12px}
+  .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .grid>button,.grid>div{min-height:62px;min-width:0;padding:9px 0;gap:6px}
+  .grid>button>span{font-size:14px}
+  .grid small{font-size:9px;line-height:1.3;max-width:100%;overflow-wrap:anywhere}
+  .stats{gap:6px}
+  .stats .card{padding:12px 8px;border-radius:10px}
+  .stats span{display:block;font-size:11px;line-height:1.4;min-height:32px}
+  .stats strong{font-size:32px;margin-top:4px}
+  input,select,textarea{font-size:16px;max-width:100%}
+  input:not([type=checkbox]),select,button{min-height:44px}
+  .fields{gap:18px}
+  .filters{gap:10px}
+  .booking h3{font-size:20px}
+  .booking small{display:inline-block;margin-top:8px}
+  .message-box,.reject-form{padding:12px}
+  .action-buttons{gap:10px}
+  .action-buttons button,.action-buttons a{flex:1 1 130px;text-align:center;min-height:44px;padding:12px 10px}
+  .form-wrap .card>button{width:100%;margin-top:10px}
+  .home-booking form>button{width:100%}
+  .notice{padding:14px;font-size:14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .notice button{float:none;margin:0;align-self:flex-end}
+  .steps{grid-template-columns:1fr;gap:22px;margin-top:32px}
+  .steps h3{margin:8px 0}
+  .steps p{margin-bottom:0}
+  footer{padding:24px 16px;flex-direction:column;align-items:flex-start;gap:12px}
+}
