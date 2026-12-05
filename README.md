@@ -33,3 +33,15 @@ Salin .env.example kepada .env.local, isi konfigurasi, kemudian npm ci dan npm r
 
 ## Batas versi ini
 WhatsApp/email automatik belum disambungkan. Butang WhatsApp manual tersedia; tiada mesej dihantar secara automatik. Pengurusan manager melalui ADMIN_EMAILS, bukan UI. Ujian end-to-end Firestore sebenar memerlukan konfigurasi Firebase pengguna.
+
+## WhatsApp manager melalui Twilio
+1. Daftar Twilio dan sambungkan WhatsApp Sender rasmi untuk production. Sandbox hanya untuk ujian; setiap penerima perlu join sandbox. Penghantaran production memerlukan akaun/sender dan template diluluskan; caj penyedia terpakai.
+2. Cipta template notifikasi booking dengan variable mengikut turutan ini:
+   Booking baharu {{1}}. Customer: {{2}} ({{3}}). Perlawanan: {{4}}. Tarikh: {{5}}. Masa: {{6}}. Padang: {{7}}. Sila semak panel admin RT MEDIA BOOK.
+3. Selepas kelulusan, isi Netlify environment variables server/Functions: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN (secret), TWILIO_WHATSAPP_FROM (contoh +60...), TWILIO_BOOKING_CONTENT_SID (HX...). Deploy semula. Jangan masukkan token sebenar dalam repo.
+4. Manager mesti ada email dalam ADMIN_EMAILS. Setiap manager login Google, buka Panel admin > WhatsApp manager, daftar nombor sendiri, aktifkan notifikasi dan persetujuan. Simpan tetapan. Pendaftaran nombor tidak memberi akses manager kepada email baharu.
+5. Booking baharu disimpan dahulu, kemudian notifikasi dihantar kepada nombor unik manager aktif yang masih dalam ADMIN_EMAILS. Status provider direkod di bookings/{id}/managerNotifications. accepted bermaksud Twilio menerima permintaan, bukan bukti delivered; semak Messaging Logs Twilio untuk delivered/failed.
+6. Tiada auto-retry untuk timeout/status tidak pasti supaya mesej tidak dihantar berganda. Jika gagal, booking tetap berjaya. Periksa log Twilio sebelum penghantaran semula secara manual. Notifikasi confirm/cancel customer masih manual.
+
+Ujian transport tanpa penghantaran sebenar: node --experimental-strip-types --test tests/whatsapp.test.mjs
+Dokumentasi template: https://www.twilio.com/docs/content/send-templates-created-with-the-content-template-builder

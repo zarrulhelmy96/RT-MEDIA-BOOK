@@ -1,0 +1,7 @@
+import {createHash} from 'node:crypto';
+import {adminEmail,services} from '../../../lib/firebase-admin';
+import {normalizePhone,configured} from '../../../lib/whatsapp';
+export const runtime='nodejs';
+export const dynamic='force-dynamic';
+export async function GET(r:Request){const email=await adminEmail(r);if(!email)return Response.json({error:'Akses ditolak'},{status:403});const ref=services().db.collection('managers').doc(createHash('sha256').update(email.toLowerCase()).digest('hex'));const snap=await ref.get();return Response.json({email,manager:snap.data()||null,configured:configured()},{headers:{'Cache-Control':'no-store'}});}
+export async function POST(r:Request){if(r.headers.get('origin')!==new URL(r.url).origin)return Response.json({error:'Permintaan tidak sah'},{status:403});const email=await adminEmail(r);if(!email)return Response.json({error:'Akses ditolak'},{status:403});try{const b=await r.json();if(typeof b.phone!=='string'||b.phone.length>30||typeof b.enabled!=='boolean'||(b.enabled&&b.consent!==true))throw Error('Isi nombor dan persetujuan notifikasi.');const phone=normalizePhone(b.phone);await services().db.collection('managers').doc(createHash('sha256').update(email.toLowerCase()).digest('hex')).set({email:email.toLowerCase(),phone,enabled:b.enabled,consent:b.consent===true,updated:Date.now()});return Response.json({ok:true});}catch(e){return Response.json({error:e instanceof Error?e.message:'Tidak dapat simpan'},{status:400});}}
